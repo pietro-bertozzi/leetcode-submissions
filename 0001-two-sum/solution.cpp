@@ -4,9 +4,9 @@ public:
         unordered_map<int, int> m;
         int n = nums.size();
         for (int i = 0; i < n; ++i) {
-            int complement = target - nums[i];
-            if (m.count(complement) && m[complement] != i) {
-                return {i, m[complement]};
+            int need = target - nums[i];
+            if (m.count(need)) {
+                return {m[need], i};
             }
             m[nums[i]] = i;
         }
