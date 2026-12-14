@@ -10,27 +10,25 @@ public:
         unordered_map<string, int> wc;
         for (const string& w : words) wc[w]++;
         for (int i = 0; i < u; ++i) {
-            int l = i, r = i, c = 0;
+            int l = i, r = i, done = 0;
             unordered_map<string, int> cc;
             while (r + u <= s.length()) {
-                string w = s.substr(r, u);
+                string rw = s.substr(r, u);
                 r += u;
-                if (wc.find(w) != wc.end()) {
-                    cc[w]++;
-                    c++;
-                    while (cc[w] > wc[w]) {
-                        string lw = s.substr(l, u);
-                        cc[lw]--;
-                        l += u;
-                        c--;
-                    }
-                    if (c == n) {
-                        result.push_back(l);
-                    }
-                } else {
+                if (wc.find(rw) == wc.end()) {
                     cc.clear();
-                    c = 0;
+                    done = 0;
                     l = r;
+                } else {
+                    cc[rw]++;
+                    done++;
+                    while (cc[rw] > wc[rw]) {
+                        string lw = s.substr(l, u);
+                        l += u;
+                        cc[lw]--;
+                        done--;
+                    }
+                    if (done == n) result.push_back(l);
                 }
             }
         }
